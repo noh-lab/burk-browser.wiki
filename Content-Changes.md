@@ -20,7 +20,7 @@ flatfile-to-json.pl --gff path/to/my.gff --trackType CanvasFeatures --trackLabel
 3. This command will output a set of files to `data/tracks/<name of track>`. With regard to burkholderia genomes, you should see two files - one for each chromosome.
 4. Remove the existing gene files that exist in the strain you are replacing. For instance if we are working with the `BBQS859` strain, we might run
 ```
-rm -r `/web/docs/bbqs_master/data/tracks/BBQS859/*`
+rm -r /web/docs/bbqs_master/data/tracks/BBQS859/*
 ```
 5. After the old data is cleared out, copy the new data to that same directory with
 ```
