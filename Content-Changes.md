@@ -1,6 +1,6 @@
-# Content Changes
-
 This page describes how to make updates to track content on the browser. Throughout this guide, I will use the BBQS859 strain as an example, but replace that strain name with others for generalized commands.
+
+# Raw Data and Script Location
 
 ## Adding Raw Data
 
@@ -9,6 +9,8 @@ Raw data for each track is stored in the `raw/` directory of each organism. For 
 ## Running Track Setup Scripts
 
 To improve security on the server, track setup scripts are located in my home directory, `/home/bencap/jbrowse_track_building`. Navigate to this directory to run setup scripts, then copy data to the appropriate web directory for tracks to display correctly.
+
+# Track Updates
 
 ## Updating Gene Tracks
 
@@ -141,6 +143,8 @@ cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_secretion.json /web/docs/bbqs
 
 6. Reload the browser.
 
+# Adding and Deleting Tracks
+
 ## Generic Documentation for Adding New Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
@@ -199,7 +203,7 @@ and repeat the above for the second chromosome.
 
 4. Reload the browser.
 
-## Common Issues:
+# Common Issues:
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: 'data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_pseudogenes.json'
