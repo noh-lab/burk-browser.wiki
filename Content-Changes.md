@@ -18,14 +18,17 @@ To improve security on the server, track setup scripts are located in my home di
 
 2. Build the gene tracks from the appropriate `.gff` file using a command similar to the one below:
 ```
-flatfile-to-json.pl --gff path/to/my.gff --trackType CanvasFeatures --trackLabel BBQS859
+perl bin/flatfile-to-json.pl --gff /web/docs/bbqs_master/raw/ --trackType CanvasFeatures --trackLabel BBQS859
 ```
 
 3. This command will output a set of files to `data/tracks/BBQS859`. With regard to burkholderia genomes, you should see two directories - one for each chromosome.
 
 4. We can then copy the new data to that same directory in the `/web/docs` tree - overwriting the old data
 ```
-cp -r ./data/tracks/<name of track>/* /web/docs/bbqs_master/data/tracks/BBQS859
+cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/hist-* /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/lf-* /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/names.txt /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData.txt /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
 
 5. Reload the browser to ensure the files copied successfully.
@@ -137,6 +140,29 @@ remember to also build data for the second chromosome.
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/sec-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_secretion.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+
+5. Repeat the above for the chromosome 2 data.
+
+6. Reload the browser.
+
+
+## Updating Secretion Effector Tracks
+
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
+2. Build the gene transfer tracks from the appropriate `.bed` file with a command similar to the one below
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.effectors_for_browser.bed --out trackData_effectors.json --chunk eff --strain BBQS859
+```
+remember to also build data for the second chromosome.
+
+3. Verify the appropriate tracks `eff-0.json` and `trackData_effectors.json` exist in the output data directory.
+
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/eff-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_effectors.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
 
 5. Repeat the above for the chromosome 2 data.
