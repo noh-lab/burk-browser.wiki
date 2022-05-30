@@ -13,20 +13,25 @@ To improve security on the server, track setup scripts are located in my home di
 ## Updating Gene Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the gene tracks from the appropriate `.gff` file using a command similar to the one below:
 ```
 flatfile-to-json.pl --gff path/to/my.gff --trackType CanvasFeatures --trackLabel BBQS859
 ```
+
 3. This command will output a set of files to `data/tracks/BBQS859`. With regard to burkholderia genomes, you should see two directories - one for each chromosome.
+
 4. We can then copy the new data to that same directory in the `/web/docs` tree - overwriting the old data
 ```
 cp -r ./data/tracks/<name of track>/* /web/docs/bbqs_master/data/tracks/BBQS859
 ```
+
 5. Reload the browser to ensure the files copied successfully.
 
 ## Updating Psuedogene Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the pseudogene tracks from the appropriate `.bed` file using a command similar to the one below
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.pseudo_for_browser.bed --out trackData_pseudogenes.json --chunk pse --strain BBQS859
@@ -35,98 +40,127 @@ for pseudogenes, we have one file for each chromosome, so you will have to run t
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr2.pseudo_for_browser.bed --out trackData_pseudogenes.json --chunk pse --strain BBQS859
 ```
+
 3. Verify the appropriate tracks `pse-0.json` and `trackData_pseudogenes.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/pse-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_pseudogenes.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Reload the browser.
 
 ## Updating Island Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the island tracks from the appropriate `.bed` file with a command similar to the one below
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.GI_for_browser.bed --out trackData_islands.json --chunk isl --strain BBQS859
 ```
 remember to also build data for the second chromosome.
+
 3. Verify the appropriate tracks `isl-0.json` and `trackData_islands.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/isl-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_islands.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Reload the browser.
 
 ## Updating IS Element Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the IS Element tracks from the appropriate `.bed` file with a command similar to the one below
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.IS_for_browser.bed --out trackData_iselements.json --chunk ise --strain BBQS859
 ```
 remember to also build data for the second chromosome.
+
 3. Verify the appropriate tracks `ise-0.json` and `trackData_iselements.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/ise-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_iselements.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Reload the browser.
 
 ## Updating Horizontally Transferred Gene Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the gene transfer tracks from the appropriate `.bed` file with a command similar to the one below
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.hgt_for_browser.bed --out trackData_genetransfer.json --chunk hgt --strain BBQS859
 ```
 remember to also build data for the second chromosome.
+
 3. Verify the appropriate tracks `hgt-0.json` and `trackData_genetransfer.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/hgt-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_genetransfer.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Reload the browser.
 
 ## Updating Secretion System Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the gene transfer tracks from the appropriate `.bed` file with a command similar to the one below
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.ss_for_browser.bed --out trackData_secretion.json --chunk sec --strain BBQS859
 ```
 remember to also build data for the second chromosome.
+
 3. Verify the appropriate tracks `sec-0.json` and `trackData_secretion.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/sec-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_secretion.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Reload the browser.
 
 ## Generic Documentation for Adding New Tracks
 
 1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+
 2. Build the track from the appropriate file. I recommend using `.bed` formats for custom data for consistency. Ensure you use a chunk name and track name different from other tracks. Note the chunk name should be three letters.
 ```
 python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/new_track_data.bed --out trackData_unique_track_name.json --chunk XXX --strain BBQS859
 ```
 Again, remember to add both chromosomes.
+
 3. Verify the appropriate tracks `XXX-0.json` and `trackData_unique_track_name.json` exist in the output data directory.
+
 4. Copy these files to the production data directory with 
 ```
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/XXX-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_unique_track_name.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
 ```
+
 5. Repeat the above for the chromosome 2 data.
+
 6. Navigate to data/tracks/trackList.json. Open the file and add an entry for the new track. This entry should follow the format below:
 ```
       {
@@ -147,18 +181,22 @@ cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_unique_track_name.json /web/d
          "urlTemplate" : "tracks/BBQS859/{refseq}/trackData_unique_track_name.json" # this points to where the track is
       },
 ```
+
 7. Reload the browser.
 
 ## Generic Documentation for Removing a Track
 
 1. Navigate to /web/docs/bbqs_master/data/tracks. Verify which track you intend to delete and retrieve both the chunk name (the three letter prefix to the `-0.json` file containing track data) and the `trackData` name (the suffix after `trackData_`). 
+
 2. Run 
 ```
 rm BBQS859/NZ_QPEQ01000001.1/<prefix>*.json
 rm BBQS859/NZ_QPEQ01000001.1/trackData_<suffix>.json
 ```
-and repeat the above for the second chromosome.
-3. Delete the appropriate entry for this data from `./trackList.json`. You should see the entry for the `trackData_<suffix>` under the `urlTemplate` field in the JSON object.
+and repeat the above for the second chromosome. 
+
+3. Delete the appropriate entry for this data from `./trackList.json`. You should see the entry for the `trackData_<suffix>` under the `urlTemplate` field in the JSON object. 
+
 4. Reload the browser.
 
 ## Common Issues:
