@@ -6,4 +6,4 @@ Welcome to the burk-browser wiki! This wiki contains information for using and m
 
 [Content Updates](https://github.com/noh-lab/burk-browser/wiki/Content-Changes)
 
-[Adding Searchable Features]()
+[Adding Searchable Features](https://github.com/noh-lab/burk-browser/wiki/Adding-Searchable-Features)
