@@ -114,9 +114,52 @@ cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_secretion.json /web/docs/bbqs
 
 ## Generic Documentation for Adding New Tracks
 
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+2. Build the track from the appropriate file. I recommend using `.bed` formats for custom data for consistency. Ensure you use a chunk name and track name different from other tracks. Note the chunk name should be three letters.
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/new_track_data.bed --out trackData_unique_track_name.json --chunk XXX --strain BBQS859
+```
+Again, remember to add both chromosomes.
+3. Verify the appropriate tracks `XXX-0.json` and `trackData_unique_track_name.json` exist in the output data directory.
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/XXX-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_unique_track_name.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+5. Repeat the above for the chromosome 2 data.
+6. Navigate to data/tracks/trackList.json. Open the file and add an entry for the new track. This entry should follow the format below:
+```
+      {
+         "category" : "Category for New Track", # this is the drop down menu under which the track will appear
+         "compress" : 0,
+         "disableCollapsedClick" : false,
+         "enableCollapsedMouseover" : false,
+         "hideFAASequenceBox" : true,
+         "key" : "Secretion System Components", # this is the visible name of the track that shows up in the browser on the left hand side
+         "label" : "TXSScan", # the name of the major software used to generate the track
+         "maxFeatureGlyphExpansion" : 500000,
+         "maxFeatureSizeForUnderlyingRefSeq" : 250000,
+         "maxHeight" : 1000,
+         "metadata" : {},
+         "storeClass" : "JBrowse/Store/SeqFeature/NCList",
+         "trackType" : "JBrowse/View/Track/CanvasFeatures",
+         "type" : "JBrowse/View/Track/CanvasFeatures",
+         "urlTemplate" : "tracks/BBQS859/{refseq}/trackData_unique_track_name.json" # this points to where the track is
+      },
+```
+7. Reload the browser.
 
 ## Generic Documentation for Removing a Track
 
+1. Navigate to /web/docs/bbqs_master/data/tracks. Verify which track you intend to delete and retrieve both the chunk name (the three letter prefix to the `-0.json` file containing track data) and the `trackData` name (the suffix after `trackData_`). 
+2. Run 
+```
+rm BBQS859/NZ_QPEQ01000001.1/<prefix>*.json
+rm BBQS859/NZ_QPEQ01000001.1/trackData_<suffix>.json
+```
+and repeat the above for the second chromosome.
+3. Delete the appropriate entry for this data from `./trackList.json`. You should see the entry for the `trackData_<suffix>` under the `urlTemplate` field in the JSON object.
+4. Reload the browser.
 
 ## Common Issues:
 
