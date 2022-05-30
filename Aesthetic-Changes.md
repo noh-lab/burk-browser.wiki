@@ -48,5 +48,5 @@
 ```
 2. Modify this function as needed, adding names of features and the desired coloring changes.
 3. Save, commit, and merge changes. 
-4. Follow the steps to [deploy]() your change.
+4. Follow the steps to [deploy](https://github.com/noh-lab/burk-browser/wiki/Deploying) your change.
 5. Refresh the browser, making sure to also clear the browser cache.
