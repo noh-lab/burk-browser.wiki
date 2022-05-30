@@ -5,3 +5,5 @@ Welcome to the burk-browser wiki! This wiki contains information for using and m
 [Aesthetic Updates](https://github.com/noh-lab/burk-browser/wiki/Aesthetic-Changes)
 
 [Content Updates](https://github.com/noh-lab/burk-browser/wiki/Content-Changes)
+
+[Adding Searchable Features]()
