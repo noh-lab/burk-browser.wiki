@@ -46,14 +46,76 @@ cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_pseudogenes.json /web/docs/bb
 
 ## Updating Island Tracks
 
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+2. Build the island tracks from the appropriate `.bed` file with a command similar to the one below
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.GI_for_browser.bed --out trackData_islands.json --chunk isl --strain BBQS859
+```
+remember to also build data for the second chromosome.
+3. Verify the appropriate tracks `isl-0.json` and `trackData_islands.json` exist in the output data directory.
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/isl-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_islands.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+5. Repeat the above for the chromosome 2 data.
+6. Reload the browser.
+
+## Updating IS Element Tracks
+
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+2. Build the IS Element tracks from the appropriate `.bed` file with a command similar to the one below
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.IS_for_browser.bed --out trackData_iselements.json --chunk ise --strain BBQS859
+```
+remember to also build data for the second chromosome.
+3. Verify the appropriate tracks `ise-0.json` and `trackData_iselements.json` exist in the output data directory.
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/ise-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_iselements.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+5. Repeat the above for the chromosome 2 data.
+6. Reload the browser.
 
 ## Updating Horizontally Transferred Gene Tracks
 
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+2. Build the gene transfer tracks from the appropriate `.bed` file with a command similar to the one below
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.hgt_for_browser.bed --out trackData_genetransfer.json --chunk hgt --strain BBQS859
+```
+remember to also build data for the second chromosome.
+3. Verify the appropriate tracks `hgt-0.json` and `trackData_genetransfer.json` exist in the output data directory.
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/hgt-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_genetransfer.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+5. Repeat the above for the chromosome 2 data.
+6. Reload the browser.
 
 ## Updating Secretion System Tracks
 
+1. Navigate to `/home/bencap/jbrowse_track_building` and add any new raw data to the appropriate `raw/` directory in the web documents.
+2. Build the gene transfer tracks from the appropriate `.bed` file with a command similar to the one below
+```
+python3 bin/bed_to_json.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.ss_for_browser.bed --out trackData_secretion.json --chunk sec --strain BBQS859
+```
+remember to also build data for the second chromosome.
+3. Verify the appropriate tracks `sec-0.json` and `trackData_secretion.json` exist in the output data directory.
+4. Copy these files to the production data directory with 
+```
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/sec-0.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_secretion.json /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
+```
+5. Repeat the above for the chromosome 2 data.
+6. Reload the browser.
 
 ## Generic Documentation for Adding New Tracks
+
+
+## Generic Documentation for Removing a Track
 
 
 ## Common Issues:
