@@ -10,8 +10,7 @@ python3 bin/build_gff_names.py --in /web/docs/bbqs_master/raw/PROKKA_06192020.gf
 3. Verify the file `names.txt` was generated in your `./data/tracks/BBQS859/NZ_QPEQ01000001.1/` directory.
 4. Copy the new name file to the appropriate data directory with a command like
 ```
-cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/names.txt /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000001.1
-cp ./data/tracks/BBQS859/NZ_QPEQ01000002.1/names.txt /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000002.1
+cp -r ./data/tracks/BBQS859/Prokka /web/docs/bbqs_master/data/tracks/
 ```
 
 5. Index the name file with the command
