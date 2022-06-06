@@ -14,8 +14,9 @@ cp ./data/tracks/BBQS859/NZ_QPEQ01000001.1/names.txt /web/docs/bbqs_master/data/
 cp ./data/tracks/BBQS859/NZ_QPEQ01000002.1/names.txt /web/docs/bbqs_master/data/tracks/BBQS859/NZ_QPEQ01000002.1
 ```
 
-5. Run the command 
+5. Index the name file with the command
 ```
+./bin/generate-names.pl --out /web/docs/bbqs_master/data/
 ```
 
 6. Reload the browser.
