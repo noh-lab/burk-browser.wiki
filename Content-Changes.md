@@ -212,7 +212,13 @@ cp data/tracks/BBQS859/NZ_QPEQ01000001.1/trackData_unique_track_name.json /web/d
       },
 ```
 
-7. Reload the browser.
+7. If you want to add searchable features for this track, you should create a name directory using the track label:
+```
+mkdir ./<strain>/<track label>
+```
+This is where you will but the `names.txt` file for this track.
+
+8. Reload the browser.
 
 ## Generic Documentation for Removing a Track
 
