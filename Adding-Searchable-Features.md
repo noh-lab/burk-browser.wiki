@@ -31,7 +31,12 @@ python3 bin/build_bed_names.py --in /web/docs/bbqs_master/raw/bbqs859_chr1.effec
 3. Run the above command for the other chromosome.
 4. Copy the new name file to the appropriate data directory with a command like
 ```
-cp -r ./data/tracks/BBQS859/<label> /web/docs/bbqs_master/data/tracks/BBQS859
+cp -r ./data/tracks/BBQS859/<label> /web/docs/bbqs_master/data/tracks/
+```
+
+5. Index the generated name files with the command
+```
+./bin/generate-names.pl --out /web/docs/bbqs_master/data/
 ```
 
 6. Reload the browser.
