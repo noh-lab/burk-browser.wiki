@@ -7,7 +7,7 @@ This page describes how to allow JBrowse to find and display user loaded feature
 ```
 python3 bin/build_gff_names.py --in /web/docs/bbqs_master/raw/PROKKA_06192020.gff --strain BBQS859
 ```
-3. Verify the file `names.txt` was generated in your `./data/tracks/BBQS859/NZ_QPEQ01000001.1/` directory.
+3. Verify the file `names.txt` was generated in your `./data/tracks/BBQS859/Prokka/NZ_QPEQ01000001.1/` directory.
 4. Copy the new name file to the appropriate data directory with a command like
 ```
 cp -r ./data/tracks/BBQS859/Prokka /web/docs/bbqs_master/data/tracks/
